@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import type { Song } from '@shared/types'
 import { useHotkeys } from '../../app/keys'
 import { hrefFor, navigate } from '../../app/router'
@@ -35,6 +35,8 @@ import { useReadingChord } from './useReadingChord'
 interface Props {
   song: Song
   videoId?: string
+  /** Papildu bloks zem virsraksta, piemēram, admina audio un strumming. */
+  extra?: ReactNode
 }
 
 function initialSettings(song: Song, saved: SavedSong | undefined): ViewSettings {
@@ -81,7 +83,7 @@ function Header({ song, settings, preferFlats }: { song: Song; settings: ViewSet
   )
 }
 
-export function SongView({ song, videoId }: Props) {
+export function SongView({ song, videoId, extra }: Props) {
   const [app] = useSettings()
   const savedRaw = useRecord<unknown>('songs', song.id)
   const saved = isSavedSong(savedRaw) ? savedRaw : undefined
@@ -186,6 +188,7 @@ export function SongView({ song, videoId }: Props) {
         </button>
       </div>
       <Header song={song} settings={settings} preferFlats={app.preferFlats} />
+      {extra}
       {video && (
         <div className="song-video">
           <iframe
