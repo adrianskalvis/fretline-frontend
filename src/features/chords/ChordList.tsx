@@ -6,6 +6,7 @@ import { filterChords, typeLabel, typesForLevel, withLevel, type ChordFilter } f
 import { ROOTS } from '../../lib/chords/library'
 import { useSettings } from '../../lib/storage/hooks'
 import { useFavorites } from './favorites'
+import { ChordTips } from './ChordTips'
 
 /** Diagrams drawn at once. "Show more" adds another page, so 500 advanced chords never render together. */
 const PAGE_SIZE = 48
@@ -49,6 +50,7 @@ export function ChordList({ filter, onFilter }: ListProps) {
 
       {!searching && <Filters filter={filter} onFilter={change} />}
 
+      <ChordTips />
       <h2 className="section-title">Favorites</h2>
       {favorites.entries.length === 0 ? (
         <p className="muted small">No favorites yet. Open a chord and choose Favorite.</p>

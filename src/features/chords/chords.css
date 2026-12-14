@@ -141,3 +141,26 @@
     display: none;
   }
 }
+
+/* Admina akordu padomi */
+.chord-tips {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.chord-tip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 170px;
+  max-width: 200px;
+  text-decoration: none;
+}
+
+.chord-tip-text {
+  color: var(--text-2);
+  text-align: center;
+}
