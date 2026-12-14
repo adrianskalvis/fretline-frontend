@@ -1,0 +1,545 @@
+/* Songs: search, results, paste box, song view, chord strip. */
+
+/* ---------------------------------------------------------------- search */
+
+.song-search {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.song-search .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.songs-home > .notice {
+  margin: 0 0 12px;
+}
+
+.songs-home .notice a {
+  font-weight: 600;
+}
+
+.song-status {
+  min-height: 44px;
+  margin-bottom: 12px;
+  color: var(--text-2);
+}
+
+.song-groups {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.song-group + .song-group {
+  border-top: 1px solid var(--line);
+}
+
+.song-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 12px;
+}
+
+.song-group-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  min-height: 60px;
+  padding: 10px 8px 10px 16px;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.song-group-main:hover:not(:disabled),
+.song-version:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.song-group-main:disabled,
+.song-version:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.song-group-text,
+.song-row-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 180px;
+}
+
+.song-group-title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.song-group-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.song-rating {
+  white-space: nowrap;
+}
+
+.song-group-more {
+  flex: none;
+  min-height: 44px;
+}
+
+.song-versions {
+  border-top: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.song-version {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 16px 8px 28px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.song-version:last-child {
+  border-bottom: 0;
+}
+
+.song-version:hover:not(:disabled) {
+  background: var(--surface-3);
+}
+
+.song-version-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.paste-toggle {
+  margin: 20px 0 12px;
+}
+
+.paste-box {
+  margin-bottom: 8px;
+}
+
+.paste-fields {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+/* ---------------------------------------------------------------- song view */
+
+.song-view.has-strip {
+  /* Room for the fixed chord strip under the last line. */
+  padding-bottom: 180px;
+}
+
+.song-head {
+  margin-bottom: 16px;
+}
+
+.song-title {
+  margin-bottom: 2px;
+  overflow-wrap: anywhere;
+}
+
+.song-artist {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  color: var(--text-2);
+}
+
+.song-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+}
+
+.song-video {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.song-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.song-pickers {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.song-picker {
+  flex: 1 1 240px;
+  max-width: 420px;
+  min-width: 0;
+}
+
+.song-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 12px 0 16px;
+  margin-bottom: 20px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.song-control {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.song-control-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+}
+
+.song-stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.song-stepper .btn-icon {
+  flex-direction: column;
+  gap: 0;
+  line-height: 1.1;
+}
+
+.song-stepper-value {
+  min-width: 52px;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.song-switch {
+  min-height: 44px;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+/* ---------------------------------------------------------------- sheet */
+
+.sheet {
+  font-family: Charter, 'Bitstream Charter', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  font-size: var(--sheet-size, 17px);
+  line-height: 1.35;
+  color: var(--ink);
+  max-width: 46em;
+}
+
+.sheet-section {
+  margin: 0 0 1.5em;
+}
+
+.sheet-label {
+  margin: 0 0 0.5em;
+  font-family: var(--font);
+  font-size: 0.78em;
+  font-weight: 650;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.09em;
+  color: var(--text-2);
+}
+
+.sheet-line {
+  margin: 0;
+}
+
+.sheet-plain,
+.sheet-note {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sheet-note {
+  font-style: italic;
+  color: var(--text-2);
+}
+
+.sheet-gap {
+  height: 0.9em;
+}
+
+/* A lyric line is a run of words; a word never breaks, so lines wrap between words. */
+.sheet-lyric {
+  margin-bottom: 0.15em;
+}
+
+.sheet-word {
+  display: inline-block;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+/* A segment stacks the chord on the text that starts under it. */
+.sheet-seg {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  vertical-align: bottom;
+}
+
+.sheet-seg-chord {
+  display: flex;
+  gap: 0.4em;
+  min-height: 1.45em;
+  padding-right: 0.45em;
+}
+
+.sheet-seg-text {
+  white-space: pre;
+  min-height: 1.35em;
+}
+
+.sheet-chord {
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 0.92em;
+  font-weight: 700;
+  line-height: 1.45;
+  cursor: pointer;
+  /* Tap area reaches past the letters without moving the layout. */
+  position: relative;
+}
+
+.sheet-chord::after {
+  content: '';
+  position: absolute;
+  inset: -8px -6px;
+}
+
+.sheet-chord:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sheet-chords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 2.2em;
+  min-height: 1.9em;
+  align-items: center;
+}
+
+.sheet-tab {
+  margin: 0.6em 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.8em;
+  line-height: 1.3;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* ---------------------------------------------------------------- chord strip */
+
+.chord-strip {
+  position: fixed;
+  z-index: 15;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--tabbar) + env(safe-area-inset-bottom));
+  display: flex;
+  gap: 4px;
+  padding: 6px 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 768px) {
+  .chord-strip {
+    left: var(--rail);
+    bottom: 0;
+    padding: 8px 32px;
+  }
+}
+
+.strip-chord {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  min-height: 44px;
+  padding: 2px 4px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  cursor: pointer;
+}
+
+.strip-chord:hover {
+  background: var(--surface-2);
+}
+
+.strip-chord.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.strip-missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 88px;
+  height: 96px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+}
+
+.strip-missing strong {
+  font-size: 0.95rem;
+}
+
+/* ---------------------------------------------------------------- chord popover */
+
+.chord-popover {
+  position: fixed;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 4px 16px rgba(28, 32, 36, 0.1);
+}
+
+.chord-popover-missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 8px 0;
+  text-align: center;
+}
+
+.chord-popover-actions {
+  justify-content: center;
+}
+
+/* Metronome */
+.song-metronome {
+  flex: 1 1 100%;
+}
+
+.song-metronome .song-control-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.metro-song {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+.song-metronome .song-stepper {
+  flex-wrap: wrap;
+}
+
+.metro-bpm {
+  min-width: 76px;
+}
+
+.metro-beats {
+  width: auto;
+}
+
+.metro-slider {
+  width: 100%;
+  max-width: 420px;
+  accent-color: var(--accent);
+}
+
+.metro-dots {
+  display: flex;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.metro-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  border: 1px solid var(--line-strong);
+  transition: background 60ms linear, transform 60ms linear;
+}
+
+.metro-dot.is-accent {
+  border-color: var(--accent);
+}
+
+.metro-dot.is-on {
+  background: var(--accent);
+  transform: scale(1.25);
+}
+
+.metro-origin {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  color: var(--text-2);
+}

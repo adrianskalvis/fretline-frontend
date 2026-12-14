@@ -5,9 +5,11 @@ import { FOCUS_SEARCH_EVENT, KEY_HELP, dispatchHotkey, isTypingTarget } from './
 import { KeyboardIcon, SECTION_ICONS } from './icons'
 import { TunerPage } from '../features/tuner/TunerPage'
 import { ChordsPage } from '../features/chords/ChordsPage'
+import { lazyComponent } from './lazy'
 import { STORAGE_ERROR_EVENT } from '../lib/storage/db'
 import { LearnPage } from '../features/learn/LearnPage'
 
+const SongsPage = lazyComponent(() => import('../features/songs/SongsPage').then((m) => m.SongsPage))
 
 /** Sadaļa, kas vēl tiek pārnesta. */
 function ComingSoon() {
@@ -21,7 +23,7 @@ function ComingSoon() {
 const PAGES: Record<Section, (props: { route: Route }) => JSX.Element> = {
   tuner: TunerPage,
   chords: ChordsPage,
-  songs: ComingSoon,
+  songs: SongsPage,
   learn: LearnPage,
   settings: ComingSoon,
 }
