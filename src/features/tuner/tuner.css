@@ -1,0 +1,396 @@
+/* Tuner. White and gray. Green appears only when a string is in tune. */
+
+.tuner-tuning-btn {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  padding: 6px 14px;
+  line-height: 1.25;
+  max-width: 100%;
+}
+
+.tuner-modes {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.tuner-modes .segmented button {
+  min-height: 44px;
+}
+
+/* ------------------------------------------------------------ stage */
+
+.tuner-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tuner-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+/* Phones: one row, low string on the left. */
+.tuner-headstock {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-areas: 's0 s1 s2 s3 s4 s5';
+  gap: 6px;
+}
+
+/* Wide screens: pegs on both sides of the meter. Low E sits bottom left, high E bottom right. */
+@media (min-width: 720px) {
+  .tuner-stage:not(.is-chromatic) {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) 96px;
+    grid-template-areas:
+      's2 main s3'
+      's1 main s4'
+      's0 main s5';
+    align-items: center;
+    column-gap: 32px;
+    row-gap: 14px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .tuner-stage:not(.is-chromatic) .tuner-main {
+    grid-area: main;
+  }
+
+  /* The buttons become cells of the stage grid. */
+  .tuner-headstock {
+    display: contents;
+  }
+}
+
+/* ------------------------------------------------------------ note */
+
+.tuner-note {
+  text-align: center;
+  width: 100%;
+}
+
+.tuner-note-name {
+  font-size: clamp(5rem, 30vw, 8.5rem);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.tuner-note-name sub {
+  font-size: 0.32em;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-3);
+  vertical-align: baseline;
+  margin-left: 0.08em;
+}
+
+.tuner-note.is-idle .tuner-note-name,
+.tuner-note-blank {
+  color: var(--line-strong);
+}
+
+.tuner-note.is-in-tune .tuner-note-name,
+.tuner-note.is-in-tune .tuner-note-name sub {
+  color: var(--accent);
+}
+
+.tuner-readout {
+  min-height: 1.6em;
+  margin-top: 6px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+
+.tuner-hz {
+  margin-left: 10px;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.tuner-hint {
+  display: inline-block;
+  min-height: 32px;
+  margin-top: 2px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  color: var(--text-2);
+}
+
+.tuner-note.is-in-tune .tuner-hint {
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.tuner-note.is-in-tune .tuner-hint.is-locked {
+  background: var(--accent-soft);
+}
+
+/* ------------------------------------------------------------ meter */
+
+.tuner-meter {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin-top: 4px;
+}
+
+.tuner-arc {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+
+.tuner-zone {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.tuner-tick {
+  stroke: var(--text-3);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.tuner-tick.is-center {
+  stroke: var(--text);
+  stroke-width: 2.5;
+}
+
+.tuner-tick-label {
+  fill: var(--text-3);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The engine low pass filters the position. This short transition fills the gaps between 30 Hz frames. */
+.tuner-needle {
+  transition: transform 90ms linear;
+  will-change: transform;
+}
+
+.tuner-needle line {
+  stroke: var(--text);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.tuner-pivot {
+  fill: var(--surface);
+  stroke: var(--text);
+  stroke-width: 2.5;
+}
+
+.tuner-meter.is-idle .tuner-needle {
+  transition-duration: 400ms;
+}
+
+.tuner-meter.is-idle .tuner-needle line,
+.tuner-meter.is-idle .tuner-pivot {
+  stroke: var(--line-strong);
+}
+
+.tuner-meter.is-in-tune .tuner-needle line,
+.tuner-meter.is-in-tune .tuner-pivot,
+.tuner-meter.is-in-tune .tuner-zone,
+.tuner-meter.is-in-tune .tuner-tick.is-center {
+  stroke: var(--accent);
+}
+
+/* ------------------------------------------------------------ strings */
+
+.tuner-string {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 64px;
+  padding: 6px 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+  user-select: none;
+}
+
+.tuner-string:hover {
+  background: var(--surface-2);
+}
+
+.tuner-string.is-active {
+  border-color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--text);
+  background: var(--surface-2);
+}
+
+.tuner-string-note {
+  font-size: 1.3rem;
+  font-weight: 650;
+  line-height: 1.1;
+}
+
+.tuner-string-note sub {
+  font-size: 0.55em;
+  font-weight: 500;
+  color: var(--text-3);
+  vertical-align: baseline;
+  margin-left: 1px;
+}
+
+.tuner-string-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 16px;
+  font-size: 0.7rem;
+  color: var(--text-3);
+}
+
+.tuner-string.is-tuned {
+  border-color: var(--accent);
+}
+
+.tuner-string.is-tuned.is-active {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.tuner-string.is-tuned .tuner-string-mark {
+  color: var(--accent);
+}
+
+@media (min-width: 720px) {
+  .tuner-string {
+    min-height: 72px;
+  }
+
+  .tuner-string-note {
+    font-size: 1.5rem;
+  }
+}
+
+/* ------------------------------------------------------------ actions */
+
+.tuner-all-tuned {
+  margin: 16px auto 0;
+  max-width: 420px;
+  padding: 12px 16px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 600;
+  text-align: center;
+}
+
+.tuner .notice {
+  margin-top: 16px;
+}
+
+.tuner-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.tuner-start {
+  min-width: 168px;
+}
+
+.tuner-start.btn-primary kbd {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
+}
+
+.tuner-keys {
+  margin: 12px 0 0;
+  text-align: center;
+}
+
+@media (hover: none) {
+  .tuner-keys-only,
+  .tuner-start kbd {
+    display: none;
+  }
+}
+
+.tuner-more {
+  max-width: 420px;
+  margin: 20px auto 0;
+  border-top: 1px solid var(--line);
+}
+
+.tuner-more summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+.tuner-a4 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 8px;
+}
+
+.tuner-a4-label {
+  flex: 1 1 120px;
+  font-size: 0.9rem;
+}
+
+.tuner-a4-value {
+  min-width: 68px;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------ error */
+
+.tuner-error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 520px;
+  margin: 24px auto 0;
+}
+
+.tuner-error p {
+  margin: 0;
+}
+
+.tuner-error-title {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.tuner-error-steps {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.tuner-error-steps li {
+  margin-bottom: 4px;
+}

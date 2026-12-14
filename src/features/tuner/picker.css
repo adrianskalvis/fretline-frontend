@@ -1,0 +1,85 @@
+/* Tuning picker dialog and custom tuning editor. */
+
+.tuner-picker:focus {
+  outline: none;
+}
+
+.tuner-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tuner-picker-section,
+.tuner-picker-empty {
+  margin: 0;
+}
+
+.tuner-tuning-row {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.tuner-tuning-row:last-child {
+  border-bottom: 0;
+}
+
+.tuner-tuning-row .list-item {
+  flex: 1;
+  min-width: 0;
+  border-bottom: 0;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+}
+
+.tuner-tuning-name {
+  font-weight: 550;
+}
+
+.tuner-tuning-notes {
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+
+.tuner-tuning-edit {
+  min-height: 44px;
+  margin: 0 8px;
+}
+
+.tuner-steppers {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tuner-stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tuner-stepper-label {
+  flex: 1;
+  font-size: 0.9rem;
+  color: var(--text-2);
+}
+
+.tuner-stepper-value {
+  min-width: 56px;
+  text-align: center;
+  font-weight: 650;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tuner-grow {
+  flex: 1;
+}
+
+.tuner-danger {
+  border-color: var(--error);
+  color: var(--error);
+}
