@@ -8,6 +8,7 @@ export const SOURCE_LABELS: Record<SourceId, string> = {
   songsterr: 'Songsterr',
   chordie: 'Chordie',
   paste: 'Pasted',
+  fretline: 'Fretline',
 }
 
 export const KIND_LABELS: Record<SongKind, string> = {

@@ -1,0 +1,24 @@
+.api-loading {
+  padding: 12px 0;
+  color: var(--text-2);
+}
+
+.api-error {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.api-error-img {
+  width: 80px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.api-error-title {
+  margin: 0 0 4px;
+  font-weight: 600;
+}

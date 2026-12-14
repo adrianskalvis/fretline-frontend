@@ -1,13 +1,13 @@
 /**
- * Types shared by the web app (web/) and the Cloudflare Worker (worker/).
- * Changing a type here changes the wire format of the Worker API.
+ * Kopīgie tipi. Oriģinālajā Fretline tos lietoja arī Cloudflare Worker.
+ * Šajā versijā dati nāk no Laravel API (src/lib/api).
  */
 
 // ---------------------------------------------------------------------------
 // Search and resolve
 // ---------------------------------------------------------------------------
 
-export type SourceId = 'ug' | 'guitartabs' | 'songsterr' | 'chordie' | 'paste'
+export type SourceId = 'ug' | 'guitartabs' | 'songsterr' | 'chordie' | 'paste' | 'fretline'
 
 /** chords: chord names over lyrics. tab: ASCII tablature. notation: note-level data (staff + tab). */
 export type SongKind = 'chords' | 'tab' | 'notation'

@@ -59,7 +59,7 @@ export interface RecentSong {
 
 export const MAX_RECENTS = 10
 const RECENTS_KEY = 'fretline:songs:recent'
-const SOURCES: readonly SourceId[] = ['ug', 'guitartabs', 'songsterr', 'chordie', 'paste']
+const SOURCES: readonly SourceId[] = ['ug', 'guitartabs', 'songsterr', 'chordie', 'paste', 'fretline']
 
 export interface SongRef {
   source: SourceId
