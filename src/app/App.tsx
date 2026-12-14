@@ -4,6 +4,7 @@ import { HOME, SECTIONS, hrefFor, navigate, useRoute, type Route, type Section }
 import { FOCUS_SEARCH_EVENT, KEY_HELP, dispatchHotkey, isTypingTarget } from './keys'
 import { KeyboardIcon, SECTION_ICONS } from './icons'
 import { TunerPage } from '../features/tuner/TunerPage'
+import { ChordsPage } from '../features/chords/ChordsPage'
 import { STORAGE_ERROR_EVENT } from '../lib/storage/db'
 
 
@@ -18,7 +19,7 @@ function ComingSoon() {
 
 const PAGES: Record<Section, (props: { route: Route }) => JSX.Element> = {
   tuner: TunerPage,
-  chords: ComingSoon,
+  chords: ChordsPage,
   songs: ComingSoon,
   learn: ComingSoon,
   settings: ComingSoon,
