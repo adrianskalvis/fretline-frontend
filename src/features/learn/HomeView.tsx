@@ -1,4 +1,5 @@
 import { Hero } from '../../components/Hero/Hero'
+import { LearnTabs } from './courses/LearnTabs'
 import { useMemo, useState } from 'react'
 import { useHotkeys } from '../../app/keys'
 import { hrefFor, navigate } from '../../app/router'
@@ -76,6 +77,7 @@ export function HomeView() {
   return (
     <div className="page learn">
       <Hero title="Learn to read music" subtitle="A few minutes a day, one card at a time." />
+      <LearnTabs active="notes" />
       <Today data={data} lesson={nextLesson(data)} />
       <div className="page-head learn-map-head">
         <div className="section-title">Stages</div>

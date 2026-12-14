@@ -1,0 +1,153 @@
+/* Kursi Learn sadaļā. */
+
+.learn-tabs {
+  margin-bottom: 16px;
+}
+
+.learn-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+  text-decoration: none;
+}
+
+.learn-tabs a:last-child {
+  border-right: 0;
+}
+
+.learn-tabs a.is-active {
+  background: var(--sky-soft);
+  color: var(--sky-strong);
+  font-weight: 600;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.course-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.course-cover {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+}
+
+.course-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px 14px;
+}
+
+.course-topic {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+}
+
+.course-title {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.course-meta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 6px;
+  color: var(--text-3);
+}
+
+.course-head {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.course-head-cover {
+  width: 140px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.lesson-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-decoration: none;
+}
+
+.lesson-row-title {
+  flex: 1;
+}
+
+.lesson-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  font-size: 0.85rem;
+  color: var(--text-2);
+}
+
+.lesson-check.is-done {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.lesson-image {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+.lesson-content {
+  max-width: 68ch;
+  line-height: 1.65;
+}
+
+.lesson-chords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.lesson-song {
+  color: var(--sky-strong);
+  font-weight: 600;
+}
+
+.lesson-nav {
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .course-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
