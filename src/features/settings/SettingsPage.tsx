@@ -212,6 +212,9 @@ export function SettingsPage(_props: { route: Route }) {
         <BackupCard />
         <KeysCard />
       </div>
+      <p className="muted small settings-credits">
+        Photos: <a href="https://unsplash.com/@danieljschwarz" target="_blank" rel="noreferrer">Daniel J. Schwarz</a>, Unsplash.
+      </p>
     </div>
   )
 }

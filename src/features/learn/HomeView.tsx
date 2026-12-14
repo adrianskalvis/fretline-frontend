@@ -1,3 +1,4 @@
+import { Hero } from '../../components/Hero/Hero'
 import { useMemo, useState } from 'react'
 import { useHotkeys } from '../../app/keys'
 import { hrefFor, navigate } from '../../app/router'
@@ -74,7 +75,7 @@ export function HomeView() {
   const [anyStage, setAnyStage] = useState(false)
   return (
     <div className="page learn">
-      <h1 className="page-title">Learn to read music</h1>
+      <Hero title="Learn to read music" subtitle="A few minutes a day, one card at a time." />
       <Today data={data} lesson={nextLesson(data)} />
       <div className="page-head learn-map-head">
         <div className="section-title">Stages</div>

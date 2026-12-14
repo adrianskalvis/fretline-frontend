@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Hero } from '../../components/Hero/Hero'
 import { LibraryList } from './LibraryList'
 import { PasteBox } from './PasteBox'
 
@@ -8,7 +9,7 @@ export function SongsHome() {
 
   return (
     <div className="page songs-home">
-      <h1 className="page-title">Songs</h1>
+      <Hero title="Songs" subtitle="Chords to play by the lake, or anywhere else." />
 
       <div className="row paste-toggle">
         <button type="button" className="btn" aria-expanded={pasteOpen} onClick={() => setPasteOpen((v) => !v)}>

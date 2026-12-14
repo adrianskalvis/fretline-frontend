@@ -50,3 +50,8 @@
 .settings-error {
   color: var(--error);
 }
+
+.settings-credits {
+  margin-top: 24px;
+  text-align: center;
+}
