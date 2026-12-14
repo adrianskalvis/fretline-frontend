@@ -315,8 +315,8 @@
 
 .tuner-start.btn-primary kbd {
   background: transparent;
-  border-color: rgba(255, 255, 255, 0.5);
-  color: #fff;
+  border-color: var(--on-sky);
+  color: var(--on-sky);
 }
 
 .tuner-keys {

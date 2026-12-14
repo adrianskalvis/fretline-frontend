@@ -44,6 +44,6 @@
 }
 
 .chord-diagram .cd-finger {
-  fill: #fff;
+  fill: var(--surface);
   font-weight: 700;
 }

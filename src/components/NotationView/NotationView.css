@@ -22,3 +22,12 @@
   gap: 8px;
   padding: 12px 0;
 }
+
+/* Notis vienmēr uz gaiša "papīra", arī tumšajā režīmā. */
+.notation-sheet {
+  --ink: var(--paper-ink);
+  --text-3: #74807a;
+  --surface-3: #ece6d6;
+  background: var(--paper);
+  border-radius: 10px;
+}

@@ -42,7 +42,7 @@
 }
 
 .settings-ok {
-  border-color: #bfe3cd;
+  border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent-strong);
 }

@@ -21,3 +21,12 @@
   cursor: crosshair;
   touch-action: manipulation;
 }
+
+/* Notis vienmēr uz gaiša "papīra", arī tumšajā režīmā. */
+.staff-host {
+  --ink: var(--paper-ink);
+  --text-3: #74807a;
+  --surface-3: #ece6d6;
+  background: var(--paper);
+  border-radius: 10px;
+}

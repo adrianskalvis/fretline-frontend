@@ -34,7 +34,7 @@
 }
 
 .fb-mark text {
-  fill: #fff;
+  fill: var(--surface);
   font-weight: 700;
 }
 
