@@ -1,0 +1,80 @@
+/* The wrapper scrolls sideways, so a long fretboard never widens the page. */
+
+.fretboard {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fretboard-svg {
+  display: block;
+  margin: 0 auto;
+  font-family: var(--font);
+  user-select: none;
+}
+
+.fb-board line {
+  stroke: var(--ink);
+}
+
+.fb-inlays circle {
+  fill: var(--surface-3);
+}
+
+.fb-numbers text {
+  fill: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.fb-mark circle {
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.fb-mark text {
+  fill: #fff;
+  font-weight: 700;
+}
+
+.fb-mark-correct circle {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.fb-mark-wrong circle {
+  fill: var(--error);
+  stroke: var(--error);
+}
+
+.fb-mark-hint circle,
+.fb-mark.is-open circle {
+  fill: var(--surface);
+}
+
+.fb-mark-hint circle {
+  stroke-dasharray: 4 3;
+}
+
+.fb-mark-hint text,
+.fb-mark.is-open text {
+  fill: var(--ink);
+}
+
+.fb-mark-correct.is-open text {
+  fill: var(--accent-strong);
+}
+
+.fb-mark-wrong.is-open text {
+  fill: var(--error);
+}
+
+.fb-taps rect {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.fb-taps rect:hover {
+  fill: rgba(28, 32, 36, 0.06);
+}

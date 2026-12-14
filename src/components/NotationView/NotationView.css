@@ -1,0 +1,24 @@
+/* Engraved staff and tab. The SVG is drawn in var(--ink) by draw.ts. */
+
+.notation {
+  width: 100%;
+  min-width: 0;
+}
+
+/* A measure wider than a phone scrolls inside this box, never the page. */
+.notation-sheet {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.notation-sheet svg {
+  display: block;
+}
+
+.notation-wait {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+}

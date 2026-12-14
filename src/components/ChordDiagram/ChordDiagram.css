@@ -1,0 +1,49 @@
+/* Chord chart drawn in --ink, like print. */
+
+.chord-diagram {
+  display: block;
+  flex: none;
+  max-width: 100%;
+  height: auto;
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  user-select: none;
+}
+
+.chord-diagram.is-highlight {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  background: var(--accent-soft);
+}
+
+.chord-diagram .cd-name {
+  fill: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.chord-diagram .cd-grid line {
+  stroke: var(--ink);
+}
+
+.chord-diagram .cd-numbers text {
+  fill: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.chord-diagram .cd-marks {
+  stroke: var(--ink);
+  fill: none;
+  stroke-linecap: round;
+}
+
+.chord-diagram .cd-dots circle,
+.chord-diagram .cd-dots rect {
+  fill: var(--ink);
+}
+
+.chord-diagram .cd-finger {
+  fill: #fff;
+  font-weight: 700;
+}

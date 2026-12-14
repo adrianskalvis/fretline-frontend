@@ -1,0 +1,23 @@
+/* Engraved staff. VexFlow draws an SVG into .staff-host; colors come from the tokens. */
+
+.staff {
+  width: 100%;
+  min-width: 0;
+}
+
+.staff-host {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  color: var(--ink);
+}
+
+.staff-host svg {
+  display: block;
+  max-width: 100%;
+}
+
+.staff-clickable .staff-host {
+  cursor: crosshair;
+  touch-action: manipulation;
+}
