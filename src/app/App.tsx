@@ -6,6 +6,7 @@ import { KeyboardIcon, SECTION_ICONS } from './icons'
 import { TunerPage } from '../features/tuner/TunerPage'
 import { ChordsPage } from '../features/chords/ChordsPage'
 import { STORAGE_ERROR_EVENT } from '../lib/storage/db'
+import { LearnPage } from '../features/learn/LearnPage'
 
 
 /** Sadaļa, kas vēl tiek pārnesta. */
@@ -21,7 +22,7 @@ const PAGES: Record<Section, (props: { route: Route }) => JSX.Element> = {
   tuner: TunerPage,
   chords: ChordsPage,
   songs: ComingSoon,
-  learn: ComingSoon,
+  learn: LearnPage,
   settings: ComingSoon,
 }
 
