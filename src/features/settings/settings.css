@@ -1,0 +1,52 @@
+.settings-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .settings-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.settings-card-title {
+  font-size: 1rem;
+  font-weight: 650;
+  margin: 0 0 4px;
+}
+
+.settings-label {
+  display: block;
+  font-weight: 500;
+}
+
+.settings-hint {
+  display: block;
+}
+
+.settings-value {
+  min-width: 64px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.settings-secret {
+  flex-wrap: nowrap;
+}
+
+.settings-secret .input {
+  flex: 1;
+}
+
+.settings-ok {
+  border-color: #bfe3cd;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.settings-error {
+  color: var(--error);
+}

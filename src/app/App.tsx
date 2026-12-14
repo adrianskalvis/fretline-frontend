@@ -8,24 +8,16 @@ import { ChordsPage } from '../features/chords/ChordsPage'
 import { lazyComponent } from './lazy'
 import { STORAGE_ERROR_EVENT } from '../lib/storage/db'
 import { LearnPage } from '../features/learn/LearnPage'
+import { SettingsPage } from '../features/settings/SettingsPage'
 
 const SongsPage = lazyComponent(() => import('../features/songs/SongsPage').then((m) => m.SongsPage))
-
-/** Sadaļa, kas vēl tiek pārnesta. */
-function ComingSoon() {
-  return (
-    <div className="page">
-      <p className="notice">This section is coming soon.</p>
-    </div>
-  )
-}
 
 const PAGES: Record<Section, (props: { route: Route }) => JSX.Element> = {
   tuner: TunerPage,
   chords: ChordsPage,
   songs: SongsPage,
   learn: LearnPage,
-  settings: ComingSoon,
+  settings: SettingsPage,
 }
 
 function useGlobalKeys(toggleHelp: () => void, closeHelp: () => boolean): void {
