@@ -10,6 +10,14 @@
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <title>Fretline</title>
+    <script>
+      // Uzliek tēmu pirms React ielādes, lai nav baltas zibsnīšanas.
+      try {
+        var t = localStorage.getItem('fretline:theme')
+        var dark = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="app"></div>

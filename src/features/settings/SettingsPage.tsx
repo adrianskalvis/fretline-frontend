@@ -4,6 +4,7 @@ import { KEY_HELP } from '../../app/keys'
 import { useSettings } from '../../lib/storage/hooks'
 import { MAX_A4, MIN_A4 } from '../../lib/music/notes'
 import { downloadBackup, importBackup } from '../../lib/storage/backup'
+import { useTheme, type ThemeChoice } from '../../lib/theme'
 import './settings.css'
 
 function Toggle(props: { label: string; hint?: string; checked: boolean; onChange: (v: boolean) => void }) {
@@ -18,6 +19,37 @@ function Toggle(props: { label: string; hint?: string; checked: boolean; onChang
   )
 }
 
+const THEMES: { id: ThemeChoice; label: string }[] = [
+  { id: 'light', label: 'Light' },
+  { id: 'dark', label: 'Dark' },
+  { id: 'system', label: 'System' },
+]
+
+function ThemePicker() {
+  const [theme, setTheme] = useTheme()
+  return (
+    <div className="switch">
+      <span>
+        <span className="settings-label">Theme</span>
+        <span className="field-hint settings-hint">System follows your device.</span>
+      </span>
+      <div className="segmented" role="group" aria-label="Theme">
+        {THEMES.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            className={theme === t.id ? 'is-active' : ''}
+            aria-pressed={theme === t.id}
+            onClick={() => setTheme(t.id)}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function DisplayCard() {
   const [s, update] = useSettings()
   return (
@@ -25,6 +57,7 @@ function DisplayCard() {
       <h2 id="display-title" className="settings-card-title">
         Display
       </h2>
+      <ThemePicker />
       <Toggle
         label="Low E string at the bottom"
         hint="Chord diagrams and fretboards. Off puts the high E at the bottom."
