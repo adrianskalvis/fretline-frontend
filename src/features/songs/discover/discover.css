@@ -1,0 +1,165 @@
+/* Songs Discover: kartītes ar vākiem, dziesma nedēļā, kolekcijas. */
+
+.discover .chips {
+  margin: 12px 0 4px;
+}
+
+.discover-head {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.song-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.song-card,
+.collection-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.song-card-cover {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  display: block;
+}
+
+.song-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px 14px;
+}
+
+.song-card-title {
+  font-weight: 600;
+}
+
+.song-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 6px;
+  color: var(--text-3);
+}
+
+.badge {
+  display: inline-block;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--sky-soft);
+  color: var(--sky-strong);
+  font-size: 0.78rem;
+}
+
+.featured-song {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin: 16px 0 8px;
+  background: var(--sand-soft);
+  border-color: var(--sand);
+}
+
+.featured-song > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.featured-cover {
+  width: 120px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.featured-label {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+}
+
+.featured-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.song-extras {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.song-extras-cover {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.song-extras-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+}
+
+.song-extras-meta a {
+  color: var(--sky-strong);
+}
+
+.song-strum {
+  margin: 0;
+}
+
+.song-strum-arrows {
+  font-size: 1.3rem;
+  letter-spacing: 0.15em;
+  color: var(--sky-strong);
+}
+
+.song-audio {
+  width: 100%;
+  max-width: 420px;
+}
+
+.artist-head {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.artist-photo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.pre-line {
+  white-space: pre-line;
+}
+
+@media (max-width: 640px) {
+  .song-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .song-card-cover {
+    height: 80px;
+  }
+}
