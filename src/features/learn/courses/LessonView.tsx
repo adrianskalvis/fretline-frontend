@@ -1,4 +1,5 @@
 import { hrefFor } from '../../../app/router'
+import { Cover } from '../../../components/Cover/Cover'
 import { ApiView } from '../../../components/ApiState/ApiState'
 import { ChordDiagram } from '../../../components/ChordDiagram/ChordDiagram'
 import { getLesson } from '../../../lib/api/fretline'
@@ -46,7 +47,7 @@ export function LessonView({ id }: { id: string }) {
                 </span>
               </div>
               <h1 className="page-title">{lesson.title}</h1>
-              {lesson.image_url && <img className="lesson-image" src={lesson.image_url} alt="" />}
+              <Cover className="lesson-image" src={lesson.image_url} fallback={null} />
               {video && (
                 <div className="song-video">
                   <iframe

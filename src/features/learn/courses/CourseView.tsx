@@ -1,4 +1,5 @@
 import { hrefFor } from '../../../app/router'
+import { Cover } from '../../../components/Cover/Cover'
 import { ApiView } from '../../../components/ApiState/ApiState'
 import { getCourse } from '../../../lib/api/fretline'
 import { DIFFICULTY_LABELS } from '../../../lib/api/types'
@@ -23,7 +24,7 @@ export function CourseView({ id }: { id: string }) {
           return (
             <>
               <header className="course-head">
-                <img className="course-head-cover" src={course.cover_url ?? './images/gosau-wide-1200.webp'} alt="" />
+                <Cover className="course-head-cover" src={course.cover_url} />
                 <div>
                   <p className="course-topic small">{course.topic}</p>
                   <h1 className="page-title">{course.title}</h1>

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Cover } from '../../../components/Cover/Cover'
 import { hrefFor } from '../../../app/router'
 import { Hero } from '../../../components/Hero/Hero'
 import { ApiView } from '../../../components/ApiState/ApiState'
@@ -11,7 +12,7 @@ import './courses.css'
 function CourseCard({ course }: { course: ApiCourseListItem }) {
   return (
     <a className="card card-link course-card" href={hrefFor('learn', ['course', String(course.id)])}>
-      <img className="course-cover" src={course.cover_url ?? './images/gosau-wide-1200.webp'} alt="" loading="lazy" />
+      <Cover className="course-cover" src={course.cover_url} lazy />
       <span className="course-body">
         <span className="course-topic small">{course.topic}</span>
         <span className="course-title">{course.title}</span>

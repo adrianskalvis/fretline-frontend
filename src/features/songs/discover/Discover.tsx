@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { Cover } from '../../../components/Cover/Cover'
 import { FOCUS_SEARCH_EVENT } from '../../../app/keys'
 import { hrefFor, navigate } from '../../../app/router'
 import { ApiView } from '../../../components/ApiState/ApiState'
@@ -14,7 +15,7 @@ const DIFFICULTIES = Object.keys(DIFFICULTY_LABELS) as Difficulty[]
 function FeaturedSong({ song }: { song: ApiSongListItem }) {
   return (
     <a className="featured-song card card-link" href={hrefFor('songs', ['song', String(song.id)])}>
-      <img className="featured-cover" src={song.cover_url ?? './images/gosau-wide-1200.webp'} alt="" />
+      <Cover className="featured-cover" src={song.cover_url} />
       <span>
         <span className="featured-label small">Song of the week</span>
         <span className="featured-title">{song.title}</span>
@@ -49,7 +50,7 @@ function HomeSections({ home }: { home: ApiHome }) {
           <div className="song-grid">
             {home.collections.map((c) => (
               <a key={c.id} className="card card-link collection-card" href={hrefFor('songs', ['collection', String(c.id)])}>
-                <img className="song-card-cover" src={c.cover_url ?? './images/gosau-wide-1200.webp'} alt="" loading="lazy" />
+                <Cover className="song-card-cover" src={c.cover_url} lazy />
                 <span className="song-card-body">
                   <span className="song-card-title">{c.title}</span>
                   <span className="muted small">{c.songs_count} songs</span>

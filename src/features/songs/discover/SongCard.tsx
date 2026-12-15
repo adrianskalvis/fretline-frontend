@@ -1,11 +1,12 @@
 import { hrefFor } from '../../../app/router'
+import { Cover } from '../../../components/Cover/Cover'
 import { DIFFICULTY_LABELS, type ApiSongListItem } from '../../../lib/api/types'
 
 /** Viena dziesma sarakstā: vāks, nosaukums, mākslinieks, grūtība. */
 export function SongCard({ song }: { song: ApiSongListItem }) {
   return (
     <a className="card card-link song-card" href={hrefFor('songs', ['song', String(song.id)])}>
-      <img className="song-card-cover" src={song.cover_url ?? './images/gosau-wide-1200.webp'} alt="" loading="lazy" />
+      <Cover className="song-card-cover" src={song.cover_url} lazy />
       <span className="song-card-body">
         <span className="song-card-title">{song.title}</span>
         <span className="muted small">{song.artist.name}</span>

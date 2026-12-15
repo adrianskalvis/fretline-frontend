@@ -1,4 +1,5 @@
 import { hrefFor } from '../../../app/router'
+import { Cover } from '../../../components/Cover/Cover'
 import { ApiView } from '../../../components/ApiState/ApiState'
 import { getArtist, getCollection } from '../../../lib/api/fretline'
 import { useApi } from '../../../lib/api/useApi'
@@ -25,7 +26,7 @@ export function ArtistPage({ id }: { id: string }) {
         {(artist) => (
           <>
             <header className="artist-head">
-              {artist.photo_url && <img className="artist-photo" src={artist.photo_url} alt="" />}
+              <Cover className="artist-photo" src={artist.photo_url} fallback={null} />
               <div>
                 <h1 className="page-title">{artist.name}</h1>
                 {artist.bio && <p className="muted pre-line">{artist.bio}</p>}

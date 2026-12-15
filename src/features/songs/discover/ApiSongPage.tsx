@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { Cover } from '../../../components/Cover/Cover'
 import { hrefFor } from '../../../app/router'
 import { ApiView } from '../../../components/ApiState/ApiState'
 import { apiSong, apiVideoId, getSong } from '../../../lib/api/fretline'
@@ -17,7 +18,7 @@ function arrows(pattern: string): string {
 function SongExtras({ data }: { data: ApiSong }) {
   return (
     <div className="song-extras card">
-      {data.cover_url && <img className="song-extras-cover" src={data.cover_url} alt="" />}
+      <Cover className="song-extras-cover" src={data.cover_url} />
       <div className="stack">
         <p className="song-extras-meta small">
           <a href={hrefFor('songs', ['artist', String(data.artist.id)])}>More by {data.artist.name}</a>
